@@ -54,8 +54,9 @@ rag-expense-tracker/
     └── test_questions.md        # 20 test questions with verified expected answers
 ```
 
+## System Architecture
 
-blob:https://claude.ai/88c831a2-a0ba-4ef1-abab-116e384f9069
+<img width="3200" height="2000" alt="image" src="https://github.com/user-attachments/assets/dce036ba-7e78-4892-b73b-9d05a217891a" />
 
 ---
 
