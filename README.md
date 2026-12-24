@@ -7,15 +7,21 @@ A local-first personal expense tracker built with Streamlit, SQLite, ChromaDB, S
 ## Key Guarantees
 
 **Expense CRUD (Expenses tab)** — Add, edit, delete (with confirmation), filter, and search expenses by amount (₹), category, date, note, and tag.
+
 **Interactive Dashboard (Dashboard tab)** — Monthly total KPI with month-over-month delta, transaction count, average spend, top category, Plotly category bar & donut charts, daily/cumulative date charts, monthly comparison chart, and top 5 largest expenses.
+
 **Receipt Upload with OCR (Receipt OCR tab)** — Upload PNG/JPG/JPEG/WEBP receipts, enhance images with Pillow, extract text with Tesseract OCR, auto-suggest amount/date/merchant/category, and require user confirmation/correction before saving.
+
 **Hybrid RAG Chat (RAG Chat tab)** — Ask questions in plain English:
 Totals & counts → parameterized SQLite functions (src/db.py).
 Searching notes & receipts → ChromaDB semantic search hydrated from SQLite (src/vector_store.py).
 Mixed questions (e.g., "How much did I spend on coffee?") → find matching expenses first, then sum amounts in code with Decimal.
 Shows which exact expenses every answer used, and replies "I couldn't find that" when there is no match.
+
 **Automatic SQLite ↔ ChromaDB Sync** — Sync hooks fire on every add, edit, and delete, plus a one-click Sync Vector Index button in the sidebar to reconcile drift.
+
 **Single-File LLM Integration** — All LLM code lives in src/llm_client.py, making it trivial to swap local Ollama for OpenAI, Gemini, Groq, or OpenRouter later.
+
 **Graceful Error Handling** — Cleanly handles empty input, invalid amounts/dates, unreadable receipts, missing Tesseract, missing vector dependencies, and Ollama being offline (chat still returns exact SQL/RAG answers).
 
 ---
@@ -48,8 +54,6 @@ rag-expense-tracker/
     └── test_questions.md        # 20 test questions with verified expected answers
 ```
 
-
-d:\New Project\rag-expense-tracker\README.md
 
 ---
 
