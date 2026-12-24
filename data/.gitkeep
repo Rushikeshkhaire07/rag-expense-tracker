@@ -1,0 +1,1 @@
+"""Runtime storage directory for SQLite DB, ChromaDB, and uploaded receipts."""

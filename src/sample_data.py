@@ -1,0 +1,443 @@
+"""50 realistic Indian sample expenses (Oct–Dec 2026) for testing and demos."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from src.db import ExpenseDB
+
+SAMPLE_EXPENSES: list[dict[str, Any]] = [
+    # --- October 2026 (17 expenses) ---
+    {
+        "amount": 18500.00,
+        "category": "Rent & Housing",
+        "expense_date": "2026-10-01",
+        "note": "October apartment rent in Indiranagar",
+        "tag": "recurring",
+        "receipt_text": "RENT RECEIPT October 2026 Landlord: R. Nair Property: Indiranagar 2BHK Amount Paid: Rs. 18,500.00",
+    },
+    {
+        "amount": 1450.50,
+        "category": "Groceries",
+        "expense_date": "2026-10-03",
+        "note": "DMart monthly staples rice dal oil",
+        "tag": "home",
+        "receipt_text": "DMart Avenue Supermarts GSTIN 29AABCA1234F1Z5 Rice 5kg 420.00 Toor Dal 310.00 Sunflower Oil 280.50 Spices 440.00 Grand Total: Rs. 1,450.50",
+    },
+    {
+        "amount": 320.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-10-04",
+        "note": "Third Wave Coffee iced latte and croissant",
+        "tag": "weekend",
+        "receipt_text": "Third Wave Coffee Roasters Indiranagar Iced Latte 210.00 Butter Croissant 95.00 GST 15.00 Total Payable: ₹320.00",
+    },
+    {
+        "amount": 480.00,
+        "category": "Transport",
+        "expense_date": "2026-10-05",
+        "note": "Uber cab to Kempegowda airport terminal",
+        "tag": "work",
+        "receipt_text": "Uber Premier Trip Receipt Pickup: Indiranagar Drop: Kempegowda Airport Date: 05/10/2026 Total Paid: ₹480.00",
+    },
+    {
+        "amount": 1179.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-10-07",
+        "note": "ACT Fibernet broadband bill October",
+        "tag": "recurring",
+        "receipt_text": "ACT Fibernet Tax Invoice Plan: Storm 300Mbps Billing Period: Oct 2026 Net Amount: Rs 1,179.00",
+    },
+    {
+        "amount": 649.00,
+        "category": "Subscriptions",
+        "expense_date": "2026-10-08",
+        "note": "Netflix Standard monthly plan",
+        "tag": "recurring",
+        "receipt_text": "Netflix Entertainment India Monthly Subscription Standard Plan Amount: ₹649.00",
+    },
+    {
+        "amount": 785.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-10-10",
+        "note": "Swiggy order Meghana chicken biryani",
+        "tag": "weekend",
+        "receipt_text": "SWIGGY Order #SW1044 Meghana Foods Chicken Biryani 680.00 Delivery 55.00 GST 50.00 Grand Total: ₹785.00",
+    },
+    {
+        "amount": 1240.00,
+        "category": "Healthcare",
+        "expense_date": "2026-10-12",
+        "note": "Apollo Pharmacy vitamin D and cold tablets",
+        "tag": "health",
+        "receipt_text": "Apollo Pharmacy Tax Invoice Vitamin D3 60K 540.00 Paracetamol 80.00 Cough Syrup 180.00 Allergy Tabs 440.00 Total: Rs. 1,240.00",
+    },
+    {
+        "amount": 2250.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-10-14",
+        "note": "BESCOM electricity bill October",
+        "tag": "home",
+        "receipt_text": "BESCOM Electricity Bill Account ID 90441122 Units: 245 Total Payable: ₹2,250.00",
+    },
+    {
+        "amount": 180.00,
+        "category": "Transport",
+        "expense_date": "2026-10-16",
+        "note": "Namma Metro smart card recharge",
+        "tag": "commute",
+        "receipt_text": "",
+    },
+    {
+        "amount": 3499.00,
+        "category": "Shopping",
+        "expense_date": "2026-10-18",
+        "note": "Myntra kurta set for Diwali festival",
+        "tag": "festival",
+        "receipt_text": "Myntra Invoice Order MYN-88412 Cotton Kurta Set Festive Edition Amount Paid: ₹3,499.00",
+    },
+    {
+        "amount": 950.00,
+        "category": "Groceries",
+        "expense_date": "2026-10-20",
+        "note": "BigBasket fresh fruits and vegetables",
+        "tag": "home",
+        "receipt_text": "",
+    },
+    {
+        "amount": 540.00,
+        "category": "Entertainment",
+        "expense_date": "2026-10-22",
+        "note": "PVR IMAX two movie tickets",
+        "tag": "weekend",
+        "receipt_text": "PVR Cinemas BookMyShow Invoice 2x Tickets Screen 3 Convenience Fee included Total: Rs. 540.00",
+    },
+    {
+        "amount": 1650.00,
+        "category": "Transport",
+        "expense_date": "2026-10-24",
+        "note": "Indian Oil petrol refill for bike and car",
+        "tag": "commute",
+        "receipt_text": "Indian Oil Fuel Station Petrol 16.05L Rate 102.80 Net Total: ₹1,650.00",
+    },
+    {
+        "amount": 499.00,
+        "category": "Education",
+        "expense_date": "2026-10-26",
+        "note": "Udemy Python RAG course on sale",
+        "tag": "work",
+        "receipt_text": "Udemy Receipt Course: Practical RAG Systems with Python Amount Paid: ₹499.00",
+    },
+    {
+        "amount": 420.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-10-28",
+        "note": "Team lunch dosa and filter coffee at Darshini",
+        "tag": "work",
+        "receipt_text": "",
+    },
+    {
+        "amount": 350.00,
+        "category": "Other",
+        "expense_date": "2026-10-30",
+        "note": "Courier charges to send documents to Pune",
+        "tag": "personal",
+        "receipt_text": "DTDC Express Courier Receipt Destination: Pune Weight 0.5kg Amount: Rs. 350.00",
+    },
+
+    # --- November 2026 (17 expenses) ---
+    {
+        "amount": 18500.00,
+        "category": "Rent & Housing",
+        "expense_date": "2026-11-01",
+        "note": "November apartment rent in Indiranagar",
+        "tag": "recurring",
+        "receipt_text": "RENT RECEIPT November 2026 Landlord: R. Nair Property: Indiranagar 2BHK Amount Paid: Rs. 18,500.00",
+    },
+    {
+        "amount": 2180.00,
+        "category": "Shopping",
+        "expense_date": "2026-11-02",
+        "note": "Diwali diyas sweets gift box for family",
+        "tag": "festival",
+        "receipt_text": "Anand Sweets & Savouries Diwali Assorted Gift Box 1,680.00 Brass Diyas 500.00 Total: ₹2,180.00",
+    },
+    {
+        "amount": 1620.00,
+        "category": "Groceries",
+        "expense_date": "2026-11-04",
+        "note": "Zepto weekly groceries milk eggs bread oats",
+        "tag": "home",
+        "receipt_text": "",
+    },
+    {
+        "amount": 290.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-11-06",
+        "note": "Blue Tokai coffee beans latte morning break",
+        "tag": "work",
+        "receipt_text": "Blue Tokai Coffee Roasters Cafe Receipt Cappuccino 220.00 Cookie 70.00 Grand Total: ₹290.00",
+    },
+    {
+        "amount": 1179.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-11-07",
+        "note": "ACT Fibernet broadband bill November",
+        "tag": "recurring",
+        "receipt_text": "ACT Fibernet Tax Invoice Plan: Storm 300Mbps Billing Period: Nov 2026 Net Amount: Rs 1,179.00",
+    },
+    {
+        "amount": 649.00,
+        "category": "Subscriptions",
+        "expense_date": "2026-11-08",
+        "note": "Netflix Standard monthly plan",
+        "tag": "recurring",
+        "receipt_text": "",
+    },
+    {
+        "amount": 119.00,
+        "category": "Subscriptions",
+        "expense_date": "2026-11-09",
+        "note": "Spotify Premium individual renewal",
+        "tag": "recurring",
+        "receipt_text": "",
+    },
+    {
+        "amount": 5450.00,
+        "category": "Travel",
+        "expense_date": "2026-11-11",
+        "note": "IndiGo flight ticket Bengaluru to Mumbai",
+        "tag": "work",
+        "receipt_text": "IndiGo Air Tax Invoice PNR XY7K2P Sector: BLR-BOM Date: 11 Nov 2026 Fare 4,850.00 Airport Tax 600.00 Total: ₹5,450.00",
+    },
+    {
+        "amount": 620.00,
+        "category": "Transport",
+        "expense_date": "2026-11-12",
+        "note": "Ola cab ride from Mumbai airport to hotel",
+        "tag": "work",
+        "receipt_text": "Ola Mini Invoice Pickup: CSMIA Airport Mumbai Drop: Bandra Kurla Complex Total Paid: Rs. 620.00",
+    },
+    {
+        "amount": 920.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-11-13",
+        "note": "Zomato dinner order butter chicken and naan",
+        "tag": "work",
+        "receipt_text": "Zomato Tax Invoice Order #ZM9921 Butter Chicken 490.00 Garlic Naan 180.00 Jeera Rice 200.00 GST 50.00 Grand Total: ₹920.00",
+    },
+    {
+        "amount": 1980.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-11-15",
+        "note": "BESCOM electricity bill November",
+        "tag": "home",
+        "receipt_text": "BESCOM Electricity Bill Account ID 90441122 Units: 218 Total Payable: ₹1,980.00",
+    },
+    {
+        "amount": 2500.00,
+        "category": "Healthcare",
+        "expense_date": "2026-11-18",
+        "note": "Dentist checkup and teeth cleaning at Clove Dental",
+        "tag": "health",
+        "receipt_text": "Clove Dental Clinic Receipt Scaling and Polishing Consultation 500.00 Procedure 2,000.00 Total Amount: Rs. 2,500.00",
+    },
+    {
+        "amount": 850.00,
+        "category": "Groceries",
+        "expense_date": "2026-11-20",
+        "note": "Blinkit pantry refill tea sugar coffee powder",
+        "tag": "home",
+        "receipt_text": "",
+    },
+    {
+        "amount": 1299.00,
+        "category": "Education",
+        "expense_date": "2026-11-22",
+        "note": "Amazon paperback Designing Data-Intensive Applications",
+        "tag": "personal",
+        "receipt_text": "Amazon.in Invoice Book: Designing Data-Intensive Applications Qty 1 Grand Total: ₹1,299.00",
+    },
+    {
+        "amount": 410.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-11-24",
+        "note": "Swiggy order masala dosa and coffee combo",
+        "tag": "personal",
+        "receipt_text": "",
+    },
+    {
+        "amount": 1450.00,
+        "category": "Transport",
+        "expense_date": "2026-11-26",
+        "note": "HPCL petrol refill for scooter and car",
+        "tag": "commute",
+        "receipt_text": "",
+    },
+    {
+        "amount": 750.00,
+        "category": "Entertainment",
+        "expense_date": "2026-11-29",
+        "note": "Standup comedy show ticket at Koramangala",
+        "tag": "weekend",
+        "receipt_text": "BookMyShow Invoice Comedy Night Koramangala 1x Ticket Total Payable: ₹750.00",
+    },
+
+    # --- December 2026 (16 expenses) ---
+    {
+        "amount": 18500.00,
+        "category": "Rent & Housing",
+        "expense_date": "2026-12-01",
+        "note": "December apartment rent in Indiranagar",
+        "tag": "recurring",
+        "receipt_text": "RENT RECEIPT December 2026 Landlord: R. Nair Property: Indiranagar 2BHK Amount Paid: Rs. 18,500.00",
+    },
+    {
+        "amount": 1890.00,
+        "category": "Groceries",
+        "expense_date": "2026-12-02",
+        "note": "DMart monthly groceries and detergent",
+        "tag": "home",
+        "receipt_text": "DMart Avenue Supermarts Atta 10kg 490.00 Detergent 410.00 Cooking Oil 540.00 Dry Fruits 450.00 Grand Total: Rs. 1,890.00",
+    },
+    {
+        "amount": 360.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-12-04",
+        "note": "Starbucks cold brew coffee and sandwich",
+        "tag": "personal",
+        "receipt_text": "Tata Starbucks Pvt Ltd Cold Brew 240.00 Veg Sandwich 120.00 Total: ₹360.00",
+    },
+    {
+        "amount": 1179.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-12-06",
+        "note": "ACT Fibernet broadband bill December",
+        "tag": "recurring",
+        "receipt_text": "ACT Fibernet Tax Invoice Plan: Storm 300Mbps Billing Period: Dec 2026 Net Amount: Rs 1,179.00",
+    },
+    {
+        "amount": 649.00,
+        "category": "Subscriptions",
+        "expense_date": "2026-12-08",
+        "note": "Netflix Standard monthly plan",
+        "tag": "recurring",
+        "receipt_text": "",
+    },
+    {
+        "amount": 119.00,
+        "category": "Subscriptions",
+        "expense_date": "2026-12-09",
+        "note": "Spotify Premium individual renewal",
+        "tag": "recurring",
+        "receipt_text": "",
+    },
+    {
+        "amount": 2999.00,
+        "category": "Shopping",
+        "expense_date": "2026-12-10",
+        "note": "Decathlon running shoes for morning jog",
+        "tag": "health",
+        "receipt_text": "Decathlon Sports India Invoice Kalenji Run Cushion Shoes Size 9 GST Included Grand Total: ₹2,999.00",
+    },
+    {
+        "amount": 2120.00,
+        "category": "Utilities & Bills",
+        "expense_date": "2026-12-12",
+        "note": "BESCOM electricity bill December",
+        "tag": "home",
+        "receipt_text": "BESCOM Electricity Bill Account ID 90441122 Units: 230 Total Payable: ₹2,120.00",
+    },
+    {
+        "amount": 1350.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-12-13",
+        "note": "Birthday dinner pizza and pasta at Toit",
+        "tag": "family",
+        "receipt_text": "Toit Brewpub Receipt Wood Fired Pizza 690.00 Alfredo Pasta 480.00 Mocktails 180.00 Total Payable: Rs. 1,350.00",
+    },
+    {
+        "amount": 680.00,
+        "category": "Healthcare",
+        "expense_date": "2026-12-15",
+        "note": "MedPlus Pharmacy cough medicine and thermometer",
+        "tag": "health",
+        "receipt_text": "MedPlus Pharmacy Digital Thermometer 420.00 Lozenges 120.00 Multivitamin 140.00 Total: ₹680.00",
+    },
+    {
+        "amount": 1820.00,
+        "category": "Travel",
+        "expense_date": "2026-12-16",
+        "note": "IRCTC train ticket Bengaluru to Chennai",
+        "tag": "family",
+        "receipt_text": "IRCTC Electronic Reservation Slip Shatabdi Express SBC-MAS 2x Chair Car Total Fare: Rs. 1,820.00",
+    },
+    {
+        "amount": 1120.00,
+        "category": "Groceries",
+        "expense_date": "2026-12-18",
+        "note": "BigBasket organic vegetables paneer and curd",
+        "tag": "home",
+        "receipt_text": "",
+    },
+    {
+        "amount": 450.00,
+        "category": "Transport",
+        "expense_date": "2026-12-19",
+        "note": "Uber cab from office to railway station",
+        "tag": "family",
+        "receipt_text": "",
+    },
+    {
+        "amount": 899.00,
+        "category": "Shopping",
+        "expense_date": "2026-12-20",
+        "note": "Amazon laptop stand aluminum ergonomic",
+        "tag": "work",
+        "receipt_text": "Amazon.in Invoice Aluminum Laptop Stand Foldable Silver GST Invoice Total: ₹899.00",
+    },
+    {
+        "amount": 610.00,
+        "category": "Food & Dining",
+        "expense_date": "2026-12-21",
+        "note": "Swiggy lunch paneer tikka wrap and lassi",
+        "tag": "work",
+        "receipt_text": "SWIGGY Order #SW2088 Paneer Tikka Wrap 390.00 Sweet Lassi 150.00 Delivery & GST 70.00 Grand Total: ₹610.00",
+    },
+    {
+        "amount": 400.00,
+        "category": "Other",
+        "expense_date": "2026-12-22",
+        "note": "Haircut and grooming salon visit",
+        "tag": "personal",
+        "receipt_text": "",
+    },
+]
+
+
+def seed_database(db: ExpenseDB, *, reset: bool = False) -> int:
+    """Insert the 50 sample expenses into SQLite (and trigger sync hooks).
+
+    If `reset=True`, clears all existing expenses first so IDs start cleanly.
+    If `reset=False` and the DB is non-empty, returns 0 without duplicating rows.
+    """
+    existing = db.list_expenses()
+    if existing and not reset:
+        return 0
+
+    if reset and existing:
+        for exp in existing:
+            db.delete_expense(exp["id"])
+
+    inserted = 0
+    for item in SAMPLE_EXPENSES:
+        db.add_expense(
+            amount=item["amount"],
+            category=item["category"],
+            expense_date=item["expense_date"],
+            note=item["note"],
+            tag=item["tag"],
+            receipt_text=item.get("receipt_text", ""),
+        )
+        inserted += 1
+    return inserted

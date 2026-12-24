@@ -1,0 +1,19 @@
+# Core UI & Data
+streamlit>=1.50.0
+pandas>=2.2.0
+plotly>=5.24.0
+
+# Vector Store & Embeddings (Phase 3)
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Local LLM Client (Phase 3)
+ollama>=0.4.0
+requests>=2.32.0
+
+# Receipt OCR (Phase 4)
+pytesseract>=0.3.13
+Pillow>=10.4.0
+
+# Testing (Phase 5)
+pytest>=8.3.0
