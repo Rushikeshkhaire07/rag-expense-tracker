@@ -4,7 +4,7 @@ A local-first personal expense tracker built with Streamlit, SQLite, ChromaDB, S
 
 **Core design rule:** The LLM never calculates totals and never writes or executes SQL. Every ₹ sum, count, average, and category breakdown is computed deterministically in parameterized SQLite queries or Decimal code.
 
-## Key Guarantees
+## Key Features
 
 **Expense CRUD (Expenses tab)** — Add, edit, delete (with confirmation), filter, and search expenses by amount (₹), category, date, note, and tag.
 
