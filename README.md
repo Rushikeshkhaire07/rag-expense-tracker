@@ -55,6 +55,8 @@ rag-expense-tracker/
 ```
 
 
+blob:https://claude.ai/88c831a2-a0ba-4ef1-abab-116e384f9069
+
 ---
 
 ## Setup Steps
